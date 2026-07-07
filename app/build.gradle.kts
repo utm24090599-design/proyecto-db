@@ -19,6 +19,7 @@ repositories {
 dependencies {
     // This dependency is used by the application.
     implementation(libs.guava)
+    implementation("com.mysql:mysql-connector-j:9.7.0") 
 }
 
 testing {
