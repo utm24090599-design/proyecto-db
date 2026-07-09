@@ -22,6 +22,7 @@ dependencies {
     implementation("com.mysql:mysql-connector-j:9.7.0") 
 }
 
+
 testing {
     suites {
         // Configure the built-in test suite
@@ -41,5 +42,5 @@ java {
 
 application {
     // Define the main class for the application.
-    mainClass = "org.example.App"
+    mainClass = "org.example.register"
 }
