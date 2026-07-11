@@ -1,0 +1,7 @@
+{
+    "type":"java",
+    "name":"Attach to gradle",
+    "request":"attach",
+    "hostName":"localhost",
+    "port":5005
+}
