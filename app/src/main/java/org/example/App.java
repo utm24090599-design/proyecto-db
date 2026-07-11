@@ -6,8 +6,6 @@ package org.example;
 import javax.swing.JFrame;
 import javax.swing.plaf.DimensionUIResource;
 
-import org.example.srceens.Dashboard;
-
 public class App extends JFrame {
 
     public App() {
@@ -19,12 +17,17 @@ public class App extends JFrame {
         this.setResizable(false);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-        // this.getContentPane().setBackground(Color.BLUE);
-
         this.setVisible(true);
     }
 
     public static void main(String[] args) {
-        new Dashboard();
+        java.awt.EventQueue.invokeLater(() -> {
+            App app = new App();
+            app.getContentPane().removeAll();
+            app.getContentPane().setLayout(null);
+            app.getContentPane().add(new register());
+            app.revalidate();
+            app.repaint();
+        });
     }
 }

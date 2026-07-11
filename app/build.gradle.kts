@@ -42,5 +42,5 @@ java {
 
 application {
     // Define the main class for the application.
-    mainClass = "org.example.register"
+    mainClass = "org.example.App"
 }

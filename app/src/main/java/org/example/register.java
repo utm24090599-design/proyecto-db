@@ -14,13 +14,12 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.JToggleButton;
 
-// ==================================================
-// ================ CONEXION A BASE DE DATOS =========
-// ==================================================
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+
+import org.example.database.Conexion;
 
 public class register extends JFrame {
 
@@ -212,41 +211,56 @@ public class register extends JFrame {
         txtConfirmPassword.setText("");
     }
 
-    // ==================================================
-    // ================ CONEXION A BASE DE DATOS =========
-    // ==================================================
-
-    private static final String DB_URL =
-            "jdbc:mysql://localhost:3306/integradora?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = ""; 
-
-    private Connection conectar() throws SQLException {
-        return DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
-    }
-
     private boolean registrarUsuario(String nombreCompleto, String usuario, String correo, String contrasena) {
-        String sql = "INSERT INTO usuarios (nombre, usuario, correo, contrasena) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO usuarios (usuario_nombre, usuario_correo, usuario_usuario, usuario_contraseña, tipousuarios_id) "
+                + "VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection conn = conectar();
+        try (Connection conn = new Conexion().getConexion();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
+            if (conn == null) {
+                JOptionPane.showMessageDialog(this, "No se pudo establecer la conexión con la base de datos.");
+                return false;
+            }
+
+            int tipousuariosId = obtenerTipoUsuarioIdPorDescripcion(conn, "lector");
+            if (tipousuariosId == -1) {
+                JOptionPane.showMessageDialog(this, "No se encontró el rol lector en la base de datos.");
+                return false;
+            }
+
             stmt.setString(1, nombreCompleto);
-            stmt.setString(2, usuario);
-            stmt.setString(3, correo);
+            stmt.setString(2, correo);
+            stmt.setString(3, usuario);
             stmt.setString(4, contrasena);
+            stmt.setInt(5, tipousuariosId);
 
             int filasAfectadas = stmt.executeUpdate();
             return filasAfectadas > 0;
 
         } catch (SQLException ex) {
             ex.printStackTrace();
-            JOptionPane.showMessageDialog(null, "Error de conexión con la base de datos:\n" + ex.getMessage());
+            JOptionPane.showMessageDialog(this, "Error de conexión con la base de datos:\n" + ex.getMessage());
             return false;
         }
     }
 
-    public static void main(String[] args) {
-        new register();
+    private int obtenerTipoUsuarioIdPorDescripcion(Connection conn, String descripcion) throws SQLException {
+        String sql = "SELECT tipousuarios_id FROM tipousuarios WHERE tipousuarios_descripcion = ?";
+
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, descripcion);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("tipousuarios_id");
+                }
+            }
+        }
+
+        return -1;
     }
+
+    // public static void main(String[] args) {
+    //     // new register();
+    // }
 }
