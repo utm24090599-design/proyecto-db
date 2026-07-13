@@ -1,7 +1,16 @@
 {
-    "type":"java",
-    "name":"Attach to gradle",
-    "request":"attach",
-    "hostName":"localhost",
-    "port":5005
+  "type": "java",
+  "name": "Attach to gradle",
+  "request": "attach",
+  "hostName": "localhost",
+  "port": 5005,
+  "configurations": [
+    {
+      "type": "java",
+      "name": "App",
+      "request": "launch",
+      "mainClass": "org.example.App",
+      "projectName": "app"
+    }
+  ]
 }

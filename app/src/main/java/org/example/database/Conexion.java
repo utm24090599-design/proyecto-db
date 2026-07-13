@@ -5,19 +5,16 @@ import java.sql.DriverManager;
 
 public class Conexion {
 
-    public static final String URL = "jdbc:mysql://26.251.48.193:3306/integradora";
+    public static final String URL = "jdbc:mysql://172.31.128.1:3306/integradora";
     public static final String USER = "root";
     public static final String CLAVE = "";
-    public Connection con = null;
 
-    public Connection getConexion() {
+    public static Connection getConexion() {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            this.con = DriverManager.getConnection(URL, USER, CLAVE);
-            System.out.println("integradora ha sido dropeada");
+            return DriverManager.getConnection(URL, USER, CLAVE);
         } catch (Exception e) {
-            System.out.println("Error de conexion: " + e.getMessage());
+            throw new RuntimeException("Error de conexión a la base de datos: " + e.getMessage(), e);
         }
-        return this.con;
     }
 }

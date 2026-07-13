@@ -21,6 +21,8 @@ public enum Rol {
                 return EDITOR;
             case "lector":
                 return LECTOR;
+                case "admin":
+                return ADMINISTRADOR;
             default:
                 throw new IllegalArgumentException("Rol no reconocido: " + texto);
         }

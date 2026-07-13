@@ -22,12 +22,8 @@ public class App extends JFrame {
 
     public static void main(String[] args) {
         java.awt.EventQueue.invokeLater(() -> {
-            App app = new App();
-            app.getContentPane().removeAll();
-            app.getContentPane().setLayout(null);
-            app.getContentPane().add(new register());
-            app.revalidate();
-            app.repaint();
+            LoginForm loginForm = new LoginForm();
+            loginForm.setVisible(true);
         });
     }
 }

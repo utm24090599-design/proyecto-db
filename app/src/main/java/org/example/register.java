@@ -215,7 +215,8 @@ public class register extends JFrame {
         String sql = "INSERT INTO usuarios (usuario_nombre, usuario_correo, usuario_usuario, usuario_contraseña, tipousuarios_id) "
                 + "VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection conn = new Conexion().getConexion();
+        new Conexion();
+        try (Connection conn = Conexion.getConexion();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             if (conn == null) {
